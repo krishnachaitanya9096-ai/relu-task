@@ -16,7 +16,6 @@ class DetailsBloc extends Bloc<DetailsEvent, DetailsState> {
       emit(state.copyWith(error: "NO INTERNET CONNECTION"));
       return;
     }
-
     emit(state.copyWith(isLoading: true));
 
     final details = await api.fetchTrackDetails(event.trackId);
